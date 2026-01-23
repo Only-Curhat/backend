@@ -16,6 +16,7 @@ async function createPost(data, userId) {
 
     const newPost = await prisma.post.create({
         data: {
+            title : data.title,
             content: data.content,
             authorId: Number(userId)
         }
