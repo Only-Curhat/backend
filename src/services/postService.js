@@ -53,14 +53,28 @@ async function getPostById(postId) {
                 select: {
                     id: true,
                     username: true
+                }
+            },
+            comments: {
+                select: {
+                    id: true,
+                    content: true,
+                    createdAt: true,
+                    user: {
+                        select: {
+                            id: true,
+                            username: true
                         }
-                    },
-                    comments: true 
-                   }
+                    }
+                }
+            }
+        }
     });
+
     if (!post) {
         throw NotFound('Postingan tidak ditemukan');
     }
+
     return post;
 }
 
